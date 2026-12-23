@@ -1,0 +1,8 @@
+{
+  "name": "yash \u0026 Romika— Digital Wedding Invitation",
+  "description": "A luxury mobile-first Indian wedding invitation with live countdown, event schedule, gallery, RSVP to Google Sheets, and full live customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
