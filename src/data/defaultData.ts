@@ -20,22 +20,22 @@ export function getDefaultAnimationLevel(): AnimationLevel {
 export const DEFAULT_INVITATION_DATA: InvitationData = {
   couple: {
     hostSide: 'groom',
-    groomName: 'Yash',
-    brideName: 'Romika',
-    groomFullName: 'Tushar Kudal',
-    brideFullName: 'Monalisa Suntwal',
-    groomParents: 'Mr Mukesh Rajdev & Roma Rajdev',
-    brideParents: 'Mr Harish Ahuja & Padma Ahuja',
+    groomName: 'CA Yash',
+    brideName: 'CA Romika',
+    groomFullName: 'CA Yash Rajdev',
+    brideFullName: 'CA Romika Ahuja',
+    groomParents: 'Mr Mukesh and Mrs Roma Rajdev',
+    brideParents: 'Mr Harish and Mrs Padma Ahuja',
     tagline: 'We are getting married',
     hashtag: '#YaRo ki Yaari',
     heroImage: '/assets/aistudio/Elegant_South_Asian_Engagement_Portrait_320563bc.png',
     coverImage: '/assets/aistudio/Elegant_Floral_Arch_Wedding_Portrait_022934de.png',
-    coverGreeting: 'invite_vid_ · Wedding Invitation',
+    coverGreeting: '',
   },
   wedding: {
     date: '2027-02-07',
-    time: '10:00',
-    celebrationStartNote: 'Celebrations begin 20 January 2027',
+    time: '16:00',
+    celebrationStartNote: '',
     city: 'Ujjain, Madhya Pradesh',
     invocationText: 'Shree Ganeshaya Namah',
     welcomeHeading: 'With Blessings & Joy',
@@ -55,7 +55,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
   events: [
     {
       id: 'evt-haldi',
-      name: 'Haldi',
+      name: 'Carnival',
       date: '2027-02-06',
       time: '12:00',
       endTime: '15:00',
@@ -92,7 +92,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
       dressCode: 'Dress Theme: No Restrictions – Dress Your Way!',
       accentColor: '#B8863B',
       iconName: 'flower',
-      imageUrl: '/assets/aistudio/Groom_in_Ivory_Kurta_at_Wedding_Ceremony_a5e3603d.png',
+      imageUrl: '/assets/aistudio/Festive_Kurta_Portrait_at_a_Wedding_Venue_04c66b90.png',
       imagePosition: 'top',
     },
     {
@@ -170,7 +170,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
   gifts: {
     qrImageUrl: '',
     upiId: 'tushar.monalisa@okicici',
-    accountNote: 'Tushar Kudal & Monalisa Suntwal',
+    accountNote: 'CA Yash Rajdev & CA Romika Ahuja',
     message:
       'Your presence, prayers, and warm wishes are the greatest gifts we could ever ask for. Should you wish to bless us with a shagun token, you may scan or copy the UPI details below.',
   },

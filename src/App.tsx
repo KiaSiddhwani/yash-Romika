@@ -50,27 +50,43 @@ function loadInitialData(): InvitationData {
         : savedCoverImage;
     const savedCoverGreeting = parsed.couple?.coverGreeting;
     const upgradedCoverGreeting =
-      !savedCoverGreeting || savedCoverGreeting === 'Shubh Vivah · Wedding Invitation'
+      !savedCoverGreeting ||
+      savedCoverGreeting === 'Shubh Vivah · Wedding Invitation' ||
+      savedCoverGreeting === 'invite_vid_ · Wedding Invitation'
         ? DEFAULT_INVITATION_DATA.couple.coverGreeting
         : savedCoverGreeting;
     const savedGroomName = parsed.couple?.groomName;
     const upgradedGroomName =
-      !savedGroomName || savedGroomName === 'Tushar'
+      !savedGroomName || savedGroomName === 'Tushar' || savedGroomName === 'Yash'
         ? DEFAULT_INVITATION_DATA.couple.groomName
         : savedGroomName;
     const savedBrideName = parsed.couple?.brideName;
     const upgradedBrideName =
-      !savedBrideName || savedBrideName === 'Monalisa'
+      !savedBrideName || savedBrideName === 'Monalisa' || savedBrideName === 'Romika'
         ? DEFAULT_INVITATION_DATA.couple.brideName
         : savedBrideName;
+    const savedGroomFullName = parsed.couple?.groomFullName;
+    const upgradedGroomFullName =
+      !savedGroomFullName || savedGroomFullName === 'Tushar Kudal'
+        ? DEFAULT_INVITATION_DATA.couple.groomFullName
+        : savedGroomFullName;
+    const savedBrideFullName = parsed.couple?.brideFullName;
+    const upgradedBrideFullName =
+      !savedBrideFullName || savedBrideFullName === 'Monalisa Suntwal'
+        ? DEFAULT_INVITATION_DATA.couple.brideFullName
+        : savedBrideFullName;
     const savedGroomParents = parsed.couple?.groomParents;
     const upgradedGroomParents =
-      !savedGroomParents || savedGroomParents === 'Mr. Mahendra Kudal & Mrs. Sunita Kudal'
+      !savedGroomParents ||
+      savedGroomParents === 'Mr. Mahendra Kudal & Mrs. Sunita Kudal' ||
+      savedGroomParents === 'Mr Mukesh Rajdev & Roma Rajdev'
         ? DEFAULT_INVITATION_DATA.couple.groomParents
         : savedGroomParents;
     const savedBrideParents = parsed.couple?.brideParents;
     const upgradedBrideParents =
-      !savedBrideParents || savedBrideParents === 'Mr. Sreenivasa Suntwal & Mrs. Lalitha Suntwal'
+      !savedBrideParents ||
+      savedBrideParents === 'Mr. Sreenivasa Suntwal & Mrs. Lalitha Suntwal' ||
+      savedBrideParents === 'Mr Harish Ahuja & Padma Ahuja'
         ? DEFAULT_INVITATION_DATA.couple.brideParents
         : savedBrideParents;
     const savedWeddingDate = parsed.wedding?.date;
@@ -101,10 +117,13 @@ function loadInitialData(): InvitationData {
           const isLegacyDefaultImg =
             !savedEvtImg ||
             savedEvtImg.includes('WhatsApp_Image_2026-12-07_at_1.48.') ||
+            (evt.id === 'evt-dikh' &&
+              savedEvtImg.includes('Groom_in_Ivory_Kurta_at_Wedding_Ceremony_a5e3603d')) ||
             (savedEvtImg.includes('/assets/') &&
               /(haldi|sangeet|barat|reception)/i.test(savedEvtImg) &&
               !savedEvtImg.includes('/assets/aistudio/'));
           const legacyNameMap: Record<string, string> = {
+            'evt-haldi': 'Haldi',
             'evt-sangeet': 'Sangeet',
             'evt-baraat': 'Baraat',
             'evt-reception': 'Reception',
@@ -178,6 +197,8 @@ function loadInitialData(): InvitationData {
         ...parsed.couple,
         groomName: upgradedGroomName,
         brideName: upgradedBrideName,
+        groomFullName: upgradedGroomFullName,
+        brideFullName: upgradedBrideFullName,
         groomParents: upgradedGroomParents,
         brideParents: upgradedBrideParents,
         hashtag:
@@ -192,6 +213,14 @@ function loadInitialData(): InvitationData {
         ...DEFAULT_INVITATION_DATA.wedding,
         ...parsed.wedding,
         date: upgradedWeddingDate,
+        time:
+          !parsed.wedding?.time || parsed.wedding.time === '10:00'
+            ? DEFAULT_INVITATION_DATA.wedding.time
+            : parsed.wedding.time,
+        celebrationStartNote:
+          parsed.wedding?.celebrationStartNote === 'Celebrations begin 20 January 2027'
+            ? ''
+            : parsed.wedding?.celebrationStartNote ?? '',
         mainVenueName: upgradedVenueName,
         mainVenueAddress: upgradedVenueAddress,
         mainVenueMapsLink: upgradedVenueMapsLink,

@@ -177,8 +177,8 @@ export const Hero: React.FC<HeroProps> = ({
           </p>
 
           <h1
-            className="text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.08] text-balance"
-            style={{ fontFamily: fontPair.scriptFont }}
+            className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.03em] leading-[1.12] text-balance"
+            style={{ fontFamily: fontPair.headingFont }}
           >
             <InkReveal
               key={`n1-${nameRevealKey}`}
@@ -198,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({
             </InkReveal>
 
             <span
-              className="relative block w-fit mx-auto my-1 font-normal"
+              className="relative block w-fit mx-auto my-0.5 text-3xl sm:text-5xl lg:text-6xl font-normal italic"
               style={{
                 color: HERO_AMP_COLOR,
                 textShadow: '0 2px 14px rgba(0,0,0,0.55)',

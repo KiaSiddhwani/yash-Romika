@@ -31,13 +31,13 @@ const MEMORY_ALBUMS: MemoryAlbum[] = [
     id: 'engagement',
     title: 'Engagement',
     subtitle: 'The day we said yes to forever',
-    coverSrc: '/assets/aistudio/IMG_3528.JPG_af8bef3e.jpeg',
-    coverPosition: 'object-center',
+    coverSrc: '/assets/aistudio/IMG_3444.JPG_e0574d67.jpeg',
+    coverPosition: 'object-[50%_60%]',
     photos: [
       {
         id: 'eng-1',
-        src: '/assets/aistudio/IMG_3528.JPG_af8bef3e.jpeg',
-        alt: 'Engagement bouquet proposal moment',
+        src: '/assets/aistudio/IMG_3444.JPG_e0574d67.jpeg',
+        alt: 'Engagement portrait smiling together',
       },
       {
         id: 'eng-2',
@@ -57,11 +57,6 @@ const MEMORY_ALBUMS: MemoryAlbum[] = [
         id: 'mom-1',
         src: '/assets/aistudio/IMG_4302.JPG_bb69c861.jpeg',
         alt: 'Smiling together on a sunny walk',
-      },
-      {
-        id: 'mom-2',
-        src: '/assets/aistudio/IMG_4304.JPG_1973e146.jpeg',
-        alt: 'Candid laughing moment together',
       },
       {
         id: 'mom-3',
@@ -92,6 +87,11 @@ const MEMORY_ALBUMS: MemoryAlbum[] = [
         id: 'eng-5',
         src: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_11.31.15_AM_7fab3a34.jpeg',
         alt: 'Engagement evening portrait',
+      },
+      {
+        id: 'mom-6',
+        src: '/assets/aistudio/IMG-20250302-WA0006.jpg__1__4c50d5d1.jpeg',
+        alt: 'Couple smiling together at Mangalnath temple in Ujjain',
       },
     ],
   },

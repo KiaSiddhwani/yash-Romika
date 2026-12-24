@@ -368,8 +368,8 @@ export const EditPanel: React.FC<EditPanelProps> = ({
                     <div className="grid grid-cols-2 gap-2">
                       {(
                         [
-                          { id: 'groom', label: "Groom's Family (Tushar & Monalisa)" },
-                          { id: 'bride', label: "Bride's Family (Monalisa & Tushar)" },
+                          { id: 'groom', label: "Groom's Family (CA Yash & CA Romika)" },
+                          { id: 'bride', label: "Bride's Family (CA Romika & CA Yash)" },
                         ] as { id: HostSide; label: string }[]
                       ).map((opt) => (
                         <button

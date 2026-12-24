@@ -59,7 +59,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
   const firstNameOpacity = useTransform(smoothScroll, [0.22, 0.52], [0.35, 1]);
   const firstNameY = useTransform(smoothScroll, [0.22, 0.52], [18, 0]);
   const firstNameScale = useTransform(smoothScroll, [0.22, 0.38, 0.52], [0.88, 1.05, 1]);
-  const firstNameTracking = useTransform(smoothScroll, [0.22, 0.52], ['0.16em', '0.01em']);
+  const firstNameTracking = useTransform(smoothScroll, [0.22, 0.52], ['0.14em', '0.03em']);
 
   const withOpacity = useTransform(smoothScroll, [0.28, 0.56], [0.35, 1]);
   const withY = useTransform(smoothScroll, [0.28, 0.56], [10, 0]);
@@ -69,7 +69,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
   const secondNameOpacity = useTransform(smoothScroll, [0.34, 0.64], [0.35, 1]);
   const secondNameY = useTransform(smoothScroll, [0.34, 0.64], [18, 0]);
   const secondNameScale = useTransform(smoothScroll, [0.34, 0.5, 0.64], [0.88, 1.05, 1]);
-  const secondNameTracking = useTransform(smoothScroll, [0.34, 0.64], ['0.16em', '0.01em']);
+  const secondNameTracking = useTransform(smoothScroll, [0.34, 0.64], ['0.14em', '0.03em']);
 
   const sectionBg = palette.isDark
     ? `linear-gradient(180deg, ${palette.bg} 0%, ${palette.bgSecondary} 55%, ${palette.bg} 100%)`
@@ -208,12 +208,12 @@ export const StorySection: React.FC<StorySectionProps> = ({
         {/* Couple Names in Large Script (div:nth-of-type(4)) */}
         <div className="my-6 space-y-2">
           <motion.p
-            className="text-5xl sm:text-6xl font-normal leading-tight max-w-full will-change-transform"
+            className="text-4xl sm:text-5xl font-semibold tracking-[0.03em] leading-tight max-w-full will-change-transform"
             style={
               skipScrollFont
-                ? { fontFamily: fontPair.scriptFont, color: palette.primary }
+                ? { fontFamily: fontPair.headingFont, color: palette.primary }
                 : {
-                    fontFamily: fontPair.scriptFont,
+                    fontFamily: fontPair.headingFont,
                     color: palette.primary,
                     opacity: cardForced ? 1 : firstNameOpacity,
                     y: firstNameY,
@@ -242,7 +242,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
                     }
               }
             >
-              with
+              weds
             </motion.span>
             <motion.svg
               aria-hidden="true"
@@ -259,12 +259,12 @@ export const StorySection: React.FC<StorySectionProps> = ({
           </p>
 
           <motion.p
-            className="text-5xl sm:text-6xl font-normal leading-tight max-w-full will-change-transform"
+            className="text-4xl sm:text-5xl font-semibold tracking-[0.03em] leading-tight max-w-full will-change-transform"
             style={
               skipScrollFont
-                ? { fontFamily: fontPair.scriptFont, color: palette.primary }
+                ? { fontFamily: fontPair.headingFont, color: palette.primary }
                 : {
-                    fontFamily: fontPair.scriptFont,
+                    fontFamily: fontPair.headingFont,
                     color: palette.primary,
                     opacity: cardForced ? 1 : secondNameOpacity,
                     y: secondNameY,

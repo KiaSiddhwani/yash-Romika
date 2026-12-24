@@ -71,6 +71,7 @@ const MehrabArchFrame: React.FC<ArchFrameProps> = ({ evt, previewMode, onUploadC
   const accent = evt.accentColor || '#B8863B';
   const safeImg = sanitizeUrl(evt.imageUrl || '');
   const [imgError, setImgError] = useState(false);
+  const [isNarrowPortrait, setIsNarrowPortrait] = useState(false);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const { canReveal, isOff, prefersReducedMotion } = useWeddingAnimation();
   const { isRevealed, isForced } = useSafeReveal(frameRef);
@@ -84,6 +85,23 @@ const MehrabArchFrame: React.FC<ArchFrameProps> = ({ evt, previewMode, onUploadC
         : 'object-center';
 
   const hasPhoto = Boolean(safeImg && !imgError);
+  const needsTopClearance = evt.imagePosition === 'top';
+
+  const handleImgLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (naturalWidth > 0 && naturalHeight > 0) {
+      // Container inner photo area is aspect 3 / (4 * 0.93) ≈ 0.806 when shifted down 7%
+      setIsNarrowPortrait(naturalWidth / naturalHeight < 0.81);
+    }
+  };
+
+  const photoFitClass = needsTopClearance && isNarrowPortrait ? 'object-contain' : 'object-cover';
+  const photoMaskStyle = needsTopClearance
+    ? {
+        WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 3.5%, black 100%)',
+        maskImage: 'linear-gradient(to bottom, transparent 0%, black 3.5%, black 100%)',
+      }
+    : undefined;
 
   return (
     <div
@@ -118,16 +136,31 @@ const MehrabArchFrame: React.FC<ArchFrameProps> = ({ evt, previewMode, onUploadC
         >
           {hasPhoto ? (
             skipAnim ? (
-              <img
-                src={safeImg}
-                alt={evt.name}
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className={`w-full h-full object-cover ${objectPositionClass}`}
-              />
+              <>
+                {needsTopClearance && (
+                  <img
+                    src={safeImg}
+                    alt=""
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover object-top scale-110 blur-2xl opacity-95"
+                  />
+                )}
+                <img
+                  src={safeImg}
+                  alt={evt.name}
+                  referrerPolicy="no-referrer"
+                  onLoad={handleImgLoad}
+                  onError={() => setImgError(true)}
+                  style={photoMaskStyle}
+                  className={`absolute inset-x-0 bottom-0 w-full ${
+                    needsTopClearance ? 'top-[7%] h-[93%]' : 'top-0 h-full'
+                  } ${photoFitClass} ${objectPositionClass}`}
+                />
+              </>
             ) : (
               <motion.div
-                className="w-full h-full"
+                className="relative w-full h-full"
                 initial={
                   isForced
                     ? false
@@ -141,15 +174,25 @@ const MehrabArchFrame: React.FC<ArchFrameProps> = ({ evt, previewMode, onUploadC
                 transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
                 style={isForced ? { clipPath: 'none', opacity: 1 } : undefined}
               >
-                <motion.img
+                {needsTopClearance && (
+                  <img
+                    src={safeImg}
+                    alt=""
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover object-top scale-110 blur-2xl opacity-95"
+                  />
+                )}
+                <img
                   src={safeImg}
                   alt={evt.name}
                   referrerPolicy="no-referrer"
+                  onLoad={handleImgLoad}
                   onError={() => setImgError(true)}
-                  initial={{ scale: 1 }}
-                  animate={isRevealed || isForced ? { scale: 1.06 } : { scale: 1 }}
-                  transition={{ duration: 10, ease: 'easeOut' }}
-                  className={`w-full h-full object-cover will-change-transform ${objectPositionClass}`}
+                  style={photoMaskStyle}
+                  className={`absolute inset-x-0 bottom-0 w-full ${
+                    needsTopClearance ? 'top-[7%] h-[93%]' : 'top-0 h-full'
+                  } ${photoFitClass} ${objectPositionClass}`}
                 />
               </motion.div>
             )

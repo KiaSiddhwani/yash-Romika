@@ -273,17 +273,15 @@ export const Cover: React.FC<CoverProps> = ({
             'radial-gradient(ellipse at center, rgba(255,248,238,0.78) 0%, rgba(255,248,238,0.42) 56%, rgba(255,248,238,0) 82%)',
         }}
       >
-        <MandalaCrest color="#9E7216" className="w-12 h-12 mb-2.5 opacity-90" />
-
-        <p className="text-xs font-medium tracking-[0.2em] mb-3.5 text-[#7A1C2E]">
-          {coverGreeting || 'invite_vid_ · Wedding Invitation'}
-        </p>
+        <MandalaCrest color="#9E7216" className="w-12 h-12 mb-3 opacity-90" />
 
         <h1
-          className="text-4xl sm:text-5xl font-normal tracking-tight mb-1 text-balance text-[#4B0E1B]"
-          style={{ fontFamily: fontPair.scriptFont }}
+          className="text-3xl sm:text-4xl font-semibold tracking-[0.03em] leading-snug mb-1 text-balance text-[#4B0E1B]"
+          style={{ fontFamily: fontPair.headingFont }}
         >
-          {firstName} <span className="text-[#B4821E]">&amp;</span> {secondName}
+          {firstName}{' '}
+          <span className="italic font-normal text-[#B4821E] px-0.5">&amp;</span>{' '}
+          {secondName}
         </h1>
 
         <GoldDivider color="#B4821E" />
