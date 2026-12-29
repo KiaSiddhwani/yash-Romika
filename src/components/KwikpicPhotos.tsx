@@ -14,8 +14,13 @@ interface KwikpicPhotosProps {
 
 const ENGAGEMENT_REELS = [
   {
+    id: 'reel-1',
+    label: 'Watch Engagement Reel 1',
+    url: 'https://www.instagram.com/reel/DYM8-0jsnQfA3_qS9C4x4n5Jcu3exIKl4kMphk0/?jplx=NXRzY3U5dWFiN2I=',
+  },
+  {
     id: 'reel-2',
-    label: 'Watch Engagement Reel',
+    label: 'Watch Engagement Reel 2',
     url: 'https://www.instagram.com/reel/DYOVw7ZsJTP/?dmpr=ejNpOG1qdGw4NnFp',
   },
 ];
@@ -96,18 +101,26 @@ export const KwikpicPhotos: React.FC<KwikpicPhotosProps> = ({
           Relive the laughter, blessings, and golden moments from our engagement celebration.
         </p>
 
-        <div className="flex items-center justify-center">
-          {ENGAGEMENT_REELS.map((reel) => (
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {ENGAGEMENT_REELS.map((reel, idx) => (
             <a
               key={reel.id}
               href={reel.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2.5 shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
-              style={{
-                backgroundColor: palette.primary,
-                color: palette.primaryText,
-              }}
+              className="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2.5 shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
+              style={
+                idx === 0
+                  ? {
+                      backgroundColor: palette.primary,
+                      color: palette.primaryText,
+                    }
+                  : {
+                      backgroundColor: palette.surface,
+                      color: palette.primary,
+                      border: `1.5px solid ${palette.accent}88`,
+                    }
+              }
             >
               <Play className="w-4 h-4 fill-current" />
               <span>{reel.label}</span>
