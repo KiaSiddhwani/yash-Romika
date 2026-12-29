@@ -29,7 +29,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
     tagline: 'We are getting married',
     hashtag: '#YaRo ki Yaari',
     heroImage: '/assets/aistudio/Elegant_South_Asian_Engagement_Portrait_320563bc.png',
-    coverImage: '/assets/aistudio/Elegant_Floral_Arch_Wedding_Portrait_022934de.png',
+    coverImage: '/assets/aistudio/Elegant_Floral_Arch_Wedding_Portrait__1__3f4e94d1.png',
     coverGreeting: '',
   },
   wedding: {

@@ -46,7 +46,8 @@ function loadInitialData(): InvitationData {
       savedCoverImage.includes('cover-front') ||
       savedCoverImage.includes('Front_Background_41b52a37') ||
       savedCoverImage.includes('Romantic_Sunset_Garden_Portrait_3530816c') ||
-      savedCoverImage.includes('Lakeside_Temple_Wedding_Portrait_8fb5dd92')
+      savedCoverImage.includes('Lakeside_Temple_Wedding_Portrait_8fb5dd92') ||
+      savedCoverImage.includes('Elegant_Floral_Arch_Wedding_Portrait_022934de')
         ? DEFAULT_INVITATION_DATA.couple.coverImage
         : savedCoverImage;
     const savedCoverGreeting = parsed.couple?.coverGreeting;
