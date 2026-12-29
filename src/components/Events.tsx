@@ -347,8 +347,14 @@ const EventDetailsBlock: React.FC<EventDetailsBlockProps> = ({
             aria-hidden="true"
             className="w-3.5 h-3.5 rounded-full inline-block shrink-0"
             style={{
-              backgroundColor: /pink/i.test(evt.dressCode || '') ? '#E75480' : accent,
-              boxShadow: '0 0 0 2px rgba(255,255,255,0.65)',
+              backgroundColor: /pink/i.test(evt.dressCode || '')
+                ? '#E75480'
+                : /ivory/i.test(evt.dressCode || '')
+                  ? '#F7F1E1'
+                  : accent,
+              boxShadow: /ivory/i.test(evt.dressCode || '')
+                ? '0 0 0 1.5px rgba(139,108,66,0.45)'
+                : '0 0 0 2px rgba(255,255,255,0.65)',
             }}
           />
           <span>

@@ -61,7 +61,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
       endTime: '15:00',
       description:
         'An afternoon bathed in golden turmeric blessings, marigold showers, and joyful family warmth.',
-      dressCode: 'Attire - Pastel Shade',
+      dressCode: 'Attire - Ivory Shade',
       accentColor: '#F2B705',
       iconName: 'sun',
       imageUrl: '/assets/aistudio/Golden_Haldi_Celebration_Couple_cc937461.png',
@@ -92,7 +92,7 @@ export const DEFAULT_INVITATION_DATA: InvitationData = {
       dressCode: 'Dress Theme: No Restrictions – Dress Your Way!',
       accentColor: '#B8863B',
       iconName: 'flower',
-      imageUrl: '/assets/aistudio/Festive_Kurta_Portrait_at_a_Wedding_Venue_04c66b90.png',
+      imageUrl: '/assets/aistudio/Smiling_Man_in_Taupe_Kurta_5015e0fb.png',
       imagePosition: 'top',
     },
     {

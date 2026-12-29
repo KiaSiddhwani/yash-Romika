@@ -18,6 +18,7 @@ import { MusicControllerHandle, MusicPlayer } from './components/MusicPlayer';
 import { ScratchCard } from './components/ScratchCard';
 import { StorySection } from './components/StorySection';
 import { Venue } from './components/Venue';
+import { WishesWall } from './components/WishesWall';
 import { DEFAULT_INVITATION_DATA } from './data/defaultData';
 import { FONT_PAIRS, THEME_PALETTES } from './data/themes';
 import { InvitationData } from './types/invitation';
@@ -118,7 +119,8 @@ function loadInitialData(): InvitationData {
             !savedEvtImg ||
             savedEvtImg.includes('WhatsApp_Image_2026-12-07_at_1.48.') ||
             (evt.id === 'evt-dikh' &&
-              savedEvtImg.includes('Groom_in_Ivory_Kurta_at_Wedding_Ceremony_a5e3603d')) ||
+              (savedEvtImg.includes('Groom_in_Ivory_Kurta_at_Wedding_Ceremony_a5e3603d') ||
+                savedEvtImg.includes('Festive_Kurta_Portrait_at_a_Wedding_Venue_04c66b90'))) ||
             (savedEvtImg.includes('/assets/') &&
               /(haldi|sangeet|barat|reception)/i.test(savedEvtImg) &&
               !savedEvtImg.includes('/assets/aistudio/'));
@@ -158,7 +160,8 @@ function loadInitialData(): InvitationData {
               !evt.dressCode ||
               (evt.id === 'evt-haldi' &&
                 (evt.dressCode === 'All Shades of Pink' ||
-                  evt.dressCode === 'Any Shades of Pink'))
+                  evt.dressCode === 'Any Shades of Pink' ||
+                  evt.dressCode === 'Attire - Pastel Shade'))
                 ? defaultEvt?.dressCode || ''
                 : evt.dressCode,
             imageUrl: isLegacyDefaultImg && defaultEvt ? defaultEvt.imageUrl : savedEvtImg,
@@ -522,7 +525,10 @@ export default function App() {
         {/* 6. Get Your Photos & Videos (Kwikpic) */}
         <KwikpicPhotos photos={data.photos} palette={palette} fontPair={fontPair} />
 
-        {/* 7. Memories (Engagement & Cheerful Moments) */}
+        {/* 7. Congratulations & Best Wishes */}
+        <WishesWall coupleLabel={ordered.label} palette={palette} fontPair={fontPair} />
+
+        {/* 8. Memories (Engagement & Cheerful Moments) */}
         <Memories palette={palette} fontPair={fontPair} />
       </main>
 
